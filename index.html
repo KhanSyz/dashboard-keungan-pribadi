@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Dashboard Keuangan Pribadi untuk mencatat pemasukan dan pengeluaran."
+    />
+    <title>Dashboard Keuangan Pribadi</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <div class="brand">
+          <div class="brand-mark">K</div>
+          <div><strong>KeuanganKu</strong><span>Personal Finance</span></div>
+        </div>
+
+        <div class="nav-label">MENU UTAMA</div>
+        <nav class="navigation" aria-label="Navigasi utama">
+          <a class="nav-link active" href="#overview"
+            ><span class="nav-icon">▦</span> Ringkasan</a
+          >
+          <a class="nav-link" href="#transactions"
+            ><span class="nav-icon">↔</span> Transaksi</a
+          >
+          <a class="nav-link" href="#add-transaction"
+            ><span class="nav-icon">＋</span> Tambah Transaksi</a
+          >
+        </nav>
+
+        <div class="sidebar-note">
+          <div class="note-icon">✦</div>
+          <strong>Kelola keuangan lebih baik</strong>
+          <p>
+            Catat setiap pemasukan dan pengeluaran agar kondisi keuangan lebih
+            terpantau.
+          </p>
+        </div>
+        <div class="sidebar-footer">
+          Dashboard Keuangan Pribadi<br /><span>Versi 1.0</span>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="topbar-left">
+            <button
+              class="menu-toggle"
+              id="menuToggle"
+              aria-label="Buka navigasi"
+            >
+              ☰
+            </button>
+            <div>
+              <p class="eyebrow" id="todayLabel">RINGKASAN KEUANGAN</p>
+              <h1>Dashboard</h1>
+            </div>
+          </div>
+          <div class="user-chip">
+            <div class="avatar">U</div>
+            <div><strong>Pengguna</strong><span>Akun pribadi</span></div>
+          </div>
+        </header>
+
+        <section class="welcome-row" id="overview">
+          <div>
+            <h2>Selamat datang! <span class="wave">✦</span></h2>
+            <p>Pantau kondisi keuanganmu dalam satu tempat.</p>
+          </div>
+          <button class="primary-button" id="quickAddButton">
+            ＋ Tambah Transaksi
+          </button>
+        </section>
+
+        <section class="summary-grid" aria-label="Ringkasan keuangan">
+          <article class="summary-card balance-card">
+            <div class="card-top">
+              <span>Total Saldo</span><span class="card-symbol">◈</span>
+            </div>
+            <div class="summary-value" id="balanceValue">Rp0</div>
+            <div class="card-caption">Saldo berdasarkan seluruh transaksi</div>
+          </article>
+          <article class="summary-card">
+            <div class="card-top">
+              <span>Total Pemasukan</span
+              ><span class="card-symbol income-symbol">↙</span>
+            </div>
+            <div class="summary-value" id="incomeValue">Rp0</div>
+            <div class="card-caption">Akumulasi seluruh pemasukan</div>
+          </article>
+          <article class="summary-card">
+            <div class="card-top">
+              <span>Total Pengeluaran</span
+              ><span class="card-symbol expense-symbol">↗</span>
+            </div>
+            <div class="summary-value" id="expenseValue">Rp0</div>
+            <div class="card-caption">Akumulasi seluruh pengeluaran</div>
+          </article>
+          <article class="summary-card">
+            <div class="card-top">
+              <span>Jumlah Transaksi</span
+              ><span class="card-symbol count-symbol">▤</span>
+            </div>
+            <div class="summary-value" id="countValue">0</div>
+            <div class="card-caption">Transaksi yang tercatat</div>
+          </article>
+        </section>
+
+        <section class="content-grid">
+          <article class="panel chart-panel">
+            <div class="panel-heading">
+              <div>
+                <h3>Ringkasan Arus Keuangan</h3>
+                <p>Perbandingan pemasukan dan pengeluaran</p>
+              </div>
+              <span class="period-tag">Semua transaksi</span>
+            </div>
+            <div class="chart-legend">
+              <span><i class="legend-dot income-dot"></i> Pemasukan</span>
+              <span><i class="legend-dot expense-dot"></i> Pengeluaran</span>
+            </div>
+            <div class="chart-wrap">
+              <canvas
+                id="financeChart"
+                aria-label="Grafik pemasukan dan pengeluaran"
+                role="img"
+              ></canvas>
+            </div>
+            <p class="chart-footnote">
+              Grafik dibuat menggunakan Canvas dan JavaScript murni.
+            </p>
+          </article>
+
+          <article class="panel form-panel" id="add-transaction">
+            <div class="panel-heading">
+              <div>
+                <h3>Tambah Transaksi</h3>
+                <p>Catat transaksi keuangan baru</p>
+              </div>
+            </div>
+            <form id="transactionForm">
+              <div class="field">
+                <label for="type">Jenis Transaksi</label>
+                <select id="type" required>
+                  <option value="income">Pemasukan</option>
+                  <option value="expense">Pengeluaran</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="description">Keterangan</label>
+                <input
+                  id="description"
+                  type="text"
+                  maxlength="60"
+                  placeholder="Contoh: Gaji bulanan"
+                  required
+                />
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="category">Kategori</label>
+                  <select id="category" required>
+                    <option value="Gaji">Gaji</option>
+                    <option value="Bisnis">Bisnis</option>
+                    <option value="Makanan">Makanan</option>
+                    <option value="Transportasi">Transportasi</option>
+                    <option value="Belanja">Belanja</option>
+                    <option value="Tagihan">Tagihan</option>
+                    <option value="Pendidikan">Pendidikan</option>
+                    <option value="Kesehatan">Kesehatan</option>
+                    <option value="Lainnya">Lainnya</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="amount">Nominal (Rp)</label>
+                  <input
+                    id="amount"
+                    type="number"
+                    min="1"
+                    step="1"
+                    placeholder="Contoh: 50000"
+                    required
+                  />
+                </div>
+              </div>
+              <div class="field">
+                <label for="date">Tanggal</label>
+                <input id="date" type="date" required />
+              </div>
+              <button class="primary-button submit-button" type="submit">
+                Simpan Transaksi
+              </button>
+              <p class="form-message" id="formMessage" role="status"></p>
+            </form>
+          </article>
+        </section>
+
+        <section class="panel transactions-panel" id="transactions">
+          <div class="panel-heading transaction-heading">
+            <div>
+              <h3>Riwayat Transaksi</h3>
+              <p>Daftar pemasukan dan pengeluaranmu</p>
+            </div>
+            <div class="filters">
+              <input
+                type="search"
+                id="searchInput"
+                placeholder="Cari transaksi..."
+                aria-label="Cari transaksi"
+              />
+              <select id="filterType" aria-label="Filter jenis transaksi">
+                <option value="all">Semua jenis</option>
+                <option value="income">Pemasukan</option>
+                <option value="expense">Pengeluaran</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>KETERANGAN</th>
+                  <th>KATEGORI</th>
+                  <th>TANGGAL</th>
+                  <th>JENIS</th>
+                  <th class="align-right">NOMINAL</th>
+                  <th class="align-right">AKSI</th>
+                </tr>
+              </thead>
+              <tbody id="transactionList"></tbody>
+            </table>
+            <div class="empty-state" id="emptyState">
+              <div class="empty-icon">▤</div>
+              <strong>Belum ada transaksi</strong>
+              <p>Tambahkan transaksi pertamamu melalui formulir di atas.</p>
+            </div>
+          </div>
+          <div class="table-footer">
+            <span id="transactionCountLabel">Menampilkan 0 transaksi</span
+            ><button class="text-button" id="clearAllButton" type="button">
+              Hapus semua data
+            </button>
+          </div>
+        </section>
+
+        <footer class="page-footer">
+          © 2026 KeuanganKu · Dibuat menggunakan HTML, CSS, dan JavaScript
+        </footer>
+      </main>
+    </div>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+  </body>
+</html>
